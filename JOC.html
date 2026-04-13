@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Slip - Job Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payslip-card {
+            background-color: white;
+            width: 500px;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .header h2 {
+            font-size: 14px;
+            font-weight: normal;
+            margin: 2px 0;
+            font-weight: bold;
+        }
+
+        .period {
+            font-size: 12px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .employee-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* The core alignment table */
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .calc-table td {
+            padding: 2px 0;
+        }
+
+        .col-qty { width: 30%; text-align: right; padding-right: 20px; }
+        .col-op  { width: 5%; text-align: center; }
+        .col-val { width: 25%; text-align: right; }
+        .col-eq  { width: 5%; text-align: center; }
+        .col-total { width: 35%; text-align: right; }
+
+        /* Variable Indent System */
+        .indent { 
+            --base-indent: 20px;
+            padding-left: calc(var(--base-indent) * var(--indent-level, 1)); 
+            display: inline-block;
+        }
+
+        .gross-total-row td {
+            border-top: 1px solid black;
+            font-weight: bold;
+            padding-top: 5px;
+        }
+
+        .deductions-section {
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .deduction-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1px 0 1px 40px;
+        }
+
+        .total-deductions {
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+            padding-right: 50px;
+        }
+
+        .final-total-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .total-label {
+            font-weight: bold;
+            font-size: 16px;
+            margin-right: 40px;
+        }
+
+        .total-amount {
+            font-weight: bold;
+            font-size: 16px;
+            border-top: 1px solid black;
+            border-bottom: 3px double black;
+            padding: 2px 5px;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .sig-name {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+
+        .sig-title {
+            font-size: 14px;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payslip-card">
+    <div class="header">
+        <h1>Mines and Geosciences Bureau</h1>
+        <h2>Regional Office No. X</h2>
+        <div class="period">Salary of Job Orders and Contractual for the<br>period February 1-15, 2026</div>
+    </div>
+
+    <div class="employee-name">Abragan, Juren Roy R.</div>
+
+    <table class="calc-table">
+        <tr>
+            <td class="col-qty">12</td>
+            <td class="col-op">x</td>
+            <td class="col-val">1,731.00</td>
+            <td class="col-eq">=</td>
+            <td class="col-total">20,772.00</td>
+        </tr>
+        <tr>
+            <td>Add: <span class="indent">Premium (20%)</span></td>
+            <td class="col-op">+</td>
+            <td class="col-val">346.20</td>
+            <td class="col-eq">=</td>
+            <td class="col-total">4,154.40</td>
+        </tr>
+        <tr>
+            <td><span class="indent" style="--indent-level: 2;">Additional Salary</span></td>
+            <td class="col-op">+</td>
+            <td class="col-val">0</td>
+            <td class="col-eq">=</td>
+            <td class="col-total">-</td>
+        </tr>
+        <tr class="gross-total-row">
+            <td colspan="4"></td>
+            <td class="col-total">24,926.40</td>
+        </tr>
+    </table>
+
+    <div class="deductions-section">
+        <div style="font-weight: bold;">Deductions:</div>
+        <div class="deduction-row"><span>Overpayment</span><span>-</span></div>
+        <div class="deduction-row"><span>Late/UT</span><span>-</span></div>
+        <div class="deduction-row"><span>Pass Slip</span><span>-</span></div>
+        <div class="deduction-row"><span>Tax</span><span>-</span></div>
+        <div class="deduction-row"><span>PhilHealth</span><span>-</span></div>
+        <div class="deduction-row"><span>PhilHealth Differential</span><span>-</span></div>
+        <div class="deduction-row"><span>Pag-IBIG</span><span>-</span></div>
+        <div class="deduction-row"><span>MP2</span><span>-</span></div>
+        <div class="deduction-row"><span>Pag-IBIG MPL</span><span>-</span></div>
+        <div class="deduction-row"><span>MGB Coop Loan</span><span>-</span></div>
+        <div class="total-deductions">Total Deductions &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -</div>
+    </div>
+
+    <div class="final-total-container">
+        <span class="total-label">Total</span>
+        <span class="total-amount">24,926.40</span>
+    </div>
+
+    <div class="footer">
+        <div class="certification">CERTIFIED TRUE AND CORRECT</div>
+        <p class="sig-name">Dulce A. Gualberto</p>
+        <p class="sig-title">Administrative Officer IV / OIC, Finance Section</p>
+    </div>
+</div>
+
+</body>
+</html>
